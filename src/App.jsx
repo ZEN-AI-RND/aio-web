@@ -699,7 +699,7 @@ const AIArsenalDashboard = () => {
       // landing page's own full hero video (with sound) instead of the
       // silent zara-promo loop — swap for a real AIO Agent demo once one
       // exists.
-      demoVideo: "hero-720.mp4",
+      demoVideo: "hero.mp4",
       heroTitle: "AIO Agent",
       howItWorksTitle: "How It Works",
       // This page's own headline stack, in place of the shared
