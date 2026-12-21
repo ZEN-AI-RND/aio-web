@@ -587,6 +587,39 @@ const AIArsenalDashboard = () => {
           },
         ],
       },
+      // Shown after Use Cases, ahead of "Your AI. Your Data. Your Infra."
+      // Figures follow the AIO AI Buddy brochure.
+      pricing: {
+        subtitle: "Simple plans. Clear value.",
+        plans: [
+          {
+            name: "Option 1",
+            rows: [
+              { label: "1-Year Subscription (All Inclusive)", value: "RM80,000" },
+              { label: "One-Time Setup Fee", value: "RM10,000" },
+            ],
+            total: { label: "Total First Year Investment", value: "RM90,000" },
+          },
+          {
+            name: "Option 2 – 3-Year Package",
+            badge: "Most Popular",
+            rows: [
+              { label: "3-Year Subscription Package", value: "RM192,000" },
+              { label: "One-Time Setup Fee", value: "RM10,000" },
+            ],
+            total: { label: "Total Investment", value: "RM202,000" },
+            savings: "Save RM48,000 (20% savings)",
+            savingsNote:
+              "Compared to three annual subscriptions totaling RM240,000.",
+          },
+        ],
+        highlights: [
+          "Locked-in pricing for 3 years",
+          "Better long-term ROI",
+          "Predictable budgeting",
+          "Best value package",
+        ],
+      },
       roi: "7 months",
     },
     {
@@ -2371,6 +2404,100 @@ const AIArsenalDashboard = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Pricing, between Use Cases and the architecture section. Only
+                products that set `pricing` show it. The cards reuse the
+                landing page's glass panel and green border; the plan with a
+                `badge` gets the solid border and glow of the video cards. */}
+            {product.pricing?.plans.length > 0 && (
+              <div className="mb-20 sm:mb-28 lg:mb-36">
+                <h2 className="font-bold mb-2 sm:mb-3 text-center text-[min(5.4vw,clamp(1.125rem,4svh_+_0.4vw,3rem))] leading-[1.08349] tracking-[-0.003em]">
+                  Pricing
+                </h2>
+                {product.pricing.subtitle && (
+                  <h2 className="font-bold text-gray-400 mb-10 sm:mb-14 text-center text-[min(5.4vw,clamp(1.125rem,4svh_+_0.4vw,3rem))] leading-[1.08349] tracking-[-0.003em]">
+                    {product.pricing.subtitle}
+                  </h2>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-6 lg:gap-8 max-w-5xl mx-auto px-4">
+                  {product.pricing.plans.map((plan) => (
+                    <div
+                      key={plan.name}
+                      className={`relative flex flex-col rounded-2xl border bg-[#0a0f1a]/60 backdrop-blur-xl p-6 sm:p-8 ${
+                        plan.badge
+                          ? "border-green-500 shadow-[0_0_20px_rgba(80,192,64,0.35)]"
+                          : "border-green-500/40"
+                      }`}
+                    >
+                      {plan.badge && (
+                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-green-500 px-4 py-1 text-xs sm:text-sm font-semibold text-black">
+                          {plan.badge}
+                        </span>
+                      )}
+                      {/* "Option 2 – 3-Year Package": each part stays whole, so
+                          a narrow card breaks the name after the dash rather
+                          than inside "3-Year". */}
+                      <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-center">
+                        {plan.name.split(" – ").map((part, idx, parts) => (
+                          <React.Fragment key={part}>
+                            <span className="whitespace-nowrap">
+                              {part}
+                              {idx < parts.length - 1 ? " –" : ""}
+                            </span>
+                            {idx < parts.length - 1 ? " " : ""}
+                          </React.Fragment>
+                        ))}
+                      </h3>
+                      <div className="mt-6 sm:mt-8">
+                        {plan.rows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3 text-sm sm:text-base lg:text-lg"
+                          >
+                            <span className="text-gray-400">{row.label}</span>
+                            <span className="whitespace-nowrap font-semibold text-white">
+                              {row.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-5 sm:mt-6 flex items-baseline justify-between gap-4">
+                        <span className="text-base sm:text-lg lg:text-xl font-bold text-white">
+                          {plan.total.label}
+                        </span>
+                        <span className="whitespace-nowrap text-2xl sm:text-3xl font-bold text-green-500">
+                          {plan.total.value}
+                        </span>
+                      </div>
+                      {plan.savings && (
+                        <div className="mt-5 sm:mt-6 text-center">
+                          <p className="text-base sm:text-lg font-bold text-green-500">
+                            {plan.savings}
+                          </p>
+                          {plan.savingsNote && (
+                            <p className="mt-1 text-xs sm:text-sm text-gray-400">
+                              {plan.savingsNote}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {product.pricing.highlights?.length > 0 && (
+                  <div className="mt-10 sm:mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 max-w-6xl mx-auto px-4">
+                    {product.pricing.highlights.map((point) => (
+                      <span key={point} className="flex items-center">
+                        <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-green-500 flex-shrink-0" />
+                        <span className="text-sm sm:text-base text-gray-400">
+                          {point}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
