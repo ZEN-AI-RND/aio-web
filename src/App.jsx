@@ -1699,7 +1699,7 @@ const AIArsenalDashboard = () => {
       id: 20,
       name: "AIO Insight",
       video: "AIO_Insight_Thumbnail.mp4",
-      demoVideo: "aio-insight.mp4",
+      demoVideo: "aio-insight-skala-demo.mp4",
       ctaTagline: "Analyze. Predict. Decide.",
       howItWorksTitle: "How It Works",
       hero: {
