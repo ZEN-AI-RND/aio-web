@@ -73,6 +73,10 @@ const PRODUCT_SLUGS = {
   17: "aio-lab",
   // 18 is the backup About page, hidden: no slug, so no URL reaches it.
   19: "about",
+  // AIO Insight and AIO Forecast together on one page. Both cards in the
+  // landing page's "AIO Insight." section open it; 15 and 16 keep their own
+  // URLs, but nothing on the site links to them any more.
+  20: "aio-insight-forecast",
 };
 const SLUG_TO_PRODUCT_ID = Object.fromEntries(
   Object.entries(PRODUCT_SLUGS).map(([id, slug]) => [slug, Number(id)])
@@ -1687,6 +1691,154 @@ const AIArsenalDashboard = () => {
       aboutClosing: "AI Office",
       aboutClosingSubtitle: "Work Smart.",
     },
+    {
+      // AIO Insight and AIO Forecast on one page: both cards in the landing
+      // page's "AIO Insight." section (see `productSections` below) open it.
+      // Copy draws on the two pages above it (15 and 16) and the AIO Insight
+      // brochure.
+      id: 20,
+      name: "AIO Insight",
+      video: "aio-insight-loop.mp4",
+      demoVideo: "aio-insight.mp4",
+      ctaTagline: "Analyze. Predict. Decide.",
+      howItWorksTitle: "How It Works",
+      hero: {
+        lead: "Gain",
+        words: ["INSIGHT", "FORESIGHT", "CLARITY"],
+        tail: " with AI.",
+        subtitle: "Analyze. Predict. Decide.",
+      },
+      // Each subtitle sits on its own line at the Key Features title size, so
+      // these three are JSX rather than plain strings.
+      aiRole: (
+        <>
+          <span className="block mb-1 sm:mb-2 text-xl sm:text-2xl lg:text-3xl font-bold text-white">
+            Turn data into insight and foresight.
+          </span>
+          AIO Insight turns your data into clear visuals, meaningful insights,
+          and reliable forecasts. See what’s happening now, and plan for what
+          comes next.
+        </>
+      ),
+      challenge: (
+        <>
+          <span className="block mb-1 sm:mb-2 text-xl sm:text-2xl lg:text-3xl font-bold text-white">
+            Too much data. Not enough clarity.
+          </span>
+          Important information is buried in spreadsheets, reports, and
+          datasets. Without a clear view of the trends, it’s hard to understand
+          today, let alone prepare for tomorrow.
+        </>
+      ),
+      // Overrides the "Problem Solved" heading; as on the AIO Verify page,
+      // there's no separate Benefit section.
+      problemSolvedTitle: "Benefits",
+      problemSolved: (
+        <>
+          <span className="block mb-1 sm:mb-2 text-xl sm:text-2xl lg:text-3xl font-bold text-white">
+            Clearer insight. Sharper foresight. Better decisions.
+          </span>
+          Understand your data faster, uncover meaningful patterns, anticipate
+          future demand, and plan with confidence.
+        </>
+      ),
+      targetUsers: [
+        "Management Teams",
+        "Business Analysts",
+        "Government Agencies",
+        "Corporate Organizations",
+        "Finance & Operations Teams",
+        "Planning & Data Teams",
+      ],
+      features: [
+        {
+          title: "Data Analysis",
+          body: "Understand what your data is telling you.",
+        },
+        {
+          title: "Visual Insights",
+          body: "Turn complex data into clear, easy-to-read visuals.",
+        },
+        {
+          title: "Trend & Pattern Detection",
+          body: "Spot important changes and patterns.",
+        },
+        {
+          title: "Ask & Explore",
+          body: "Ask questions by voice or text. Get answers in seconds.",
+        },
+        {
+          title: "Forecasting",
+          body: "See what may come next, based on your historical data.",
+        },
+        {
+          title: "Scenario Planning",
+          body: "Explore possible outcomes before you decide.",
+        },
+        {
+          title: "Reports & Summaries",
+          body: "Export clear reports as PDF or image.",
+        },
+        {
+          title: "Secure On-Premise AI",
+          body: "Keep your data within your environment.",
+        },
+      ],
+      useCases: {
+        subtitle: "Built for smarter decisions and planning ahead.",
+        items: [
+          {
+            title: "Business Performance",
+            body: "Analyze sales, revenue, and operations. Forecast demand and plan with greater confidence.",
+          },
+          {
+            title: "Government Analytics & Planning",
+            body: "Explore large datasets to find trends, then plan budgets and resources ahead.",
+          },
+          {
+            title: "Finance & Budgeting",
+            body: "Compare results, project revenue and expenses, and uncover opportunities.",
+          },
+          {
+            title: "Operations & Capacity",
+            body: "Monitor performance today. Anticipate workload and resource needs tomorrow.",
+          },
+        ],
+      },
+      // Shown after Use Cases, ahead of "Your AI. Your Data. Your Infra."
+      // Figures follow the AIO Insight brochure.
+      pricing: {
+        subtitle: "Simple plans. Clear value.",
+        plans: [
+          {
+            name: "Option 1 – 5 Users",
+            rows: [
+              { label: "Per User Subscription (Annual)", value: "RM60,000" },
+              { label: "Number of Users (Minimum)", value: "5 Users" },
+            ],
+            total: { label: "Total Annual Investment", value: "RM300,000" },
+          },
+          {
+            name: "Option 2 – 10 Users",
+            badge: "Most Popular",
+            rows: [
+              { label: "Per User Subscription (10% Off)", value: "RM54,000" },
+              { label: "Number of Users", value: "10 Users" },
+            ],
+            total: { label: "Total Annual Investment", value: "RM540,000" },
+            savings: "Save RM60,000 (10% savings)",
+            savingsNote:
+              "Compared to 10 users at standard price totaling RM600,000.",
+          },
+        ],
+        highlights: [
+          "Minimum 5 users",
+          "10% off for 10 users",
+          "Up to 10 users per box",
+          "Best value package",
+        ],
+      },
+    },
   ];
 
   // Placeholder product sections — replace title/subtitle/name/description,
@@ -1727,15 +1879,15 @@ const AIArsenalDashboard = () => {
     },
     {
       id: "forecast",
-      title: "AI Data Intelligence.",
+      title: "AIO Insight.",
       subtitle: "Turn local data into answers.",
       items: [
         {
           id: "product9",
           anchor: "insight", // top menu link target
-          // "Learn more" opens this `products` entry’s detail page.
-          detailId: 15,
-          name: "AIO Insight",
+          // "Learn more" opens the combined AIO Insight + Forecast page.
+          detailId: 20,
+          name: "Discover Insight",
           video: "aio-insight-loop.mp4",
           tagline: "Analyze. Visualize. Decide.",
           description: [
@@ -1746,9 +1898,9 @@ const AIArsenalDashboard = () => {
         {
           id: "product10",
           anchor: "forecast", // top menu link target
-          // "Learn more" opens this `products` entry’s detail page.
-          detailId: 16,
-          name: "AIO Forecast",
+          // "Learn more" opens the combined AIO Insight + Forecast page.
+          detailId: 20,
+          name: "Predict Forecast",
           video: "aio-insight-loop.mp4",
           tagline: "Predict. Plan. Prepare.",
           description: [

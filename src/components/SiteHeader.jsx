@@ -12,12 +12,15 @@ const SOLUTIONS = [
   // `opensPage` marks an entry that has a detail page of its own: the click
   // opens that page instead of scrolling to the matching landing section. The
   // host resolves the href to a page, so the ids stay in App.jsx.
+  // `disabled` keeps an entry in the list, greyed out and not clickable.
   { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
   { label: "AIO Agent", href: "#aio-agent", opensPage: true },
   { label: "AIO Form", href: "#form-filler", opensPage: true },
   { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Insight", href: "#insight", opensPage: true },
-  { label: "AIO Forecast", href: "#forecast", opensPage: true },
+  // Hidden: now part of the AIO Insight page. Uncomment to show it again,
+  // greyed out.
+  // { label: "AIO Forecast", href: "#forecast", disabled: true },
   { label: "AIO Lab", href: "#lab", opensPage: true },
   { label: "AIO Code", href: "#code" },
 ];
@@ -196,16 +199,25 @@ export default function SiteHeader({ onNavigate, onOpenPage, theme, onToggleThem
                 <ul className="w-60 rounded-xl border border-white/10 bg-[#0a0f1a]/90 p-2 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl">
                   {SOLUTIONS.map((item) => (
                     <li key={item.href}>
-                      <a
-                        href={item.href}
-                        onClick={(event) => {
-                          handleSolutionClick(event, item);
-                          setSolutionsOpen(false);
-                        }}
-                        className="block rounded-lg px-4 py-2.5 text-[0.9375rem] text-muted-ink transition-colors hover:bg-white/5 hover:text-green-400"
-                      >
-                        {item.label}
-                      </a>
+                      {item.disabled ? (
+                        <span
+                          aria-disabled="true"
+                          className="block cursor-not-allowed rounded-lg px-4 py-2.5 text-[0.9375rem] text-muted-ink opacity-40"
+                        >
+                          {item.label}
+                        </span>
+                      ) : (
+                        <a
+                          href={item.href}
+                          onClick={(event) => {
+                            handleSolutionClick(event, item);
+                            setSolutionsOpen(false);
+                          }}
+                          className="block rounded-lg px-4 py-2.5 text-[0.9375rem] text-muted-ink transition-colors hover:bg-white/5 hover:text-green-400"
+                        >
+                          {item.label}
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -306,16 +318,25 @@ export default function SiteHeader({ onNavigate, onOpenPage, theme, onToggleThem
             <ul id="mobile-solutions" hidden={!mobileSolutionsOpen} className="mb-1 ml-4 border-l border-white/10 pl-2">
               {SOLUTIONS.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(event) => {
-                      handleSolutionClick(event, item);
-                      closeMobile();
-                    }}
-                    className="block rounded-lg px-4 py-2.5 text-base text-muted-ink hover:bg-white/5 hover:text-green-400"
-                  >
-                    {item.label}
-                  </a>
+                  {item.disabled ? (
+                    <span
+                      aria-disabled="true"
+                      className="block cursor-not-allowed rounded-lg px-4 py-2.5 text-base text-muted-ink opacity-40"
+                    >
+                      {item.label}
+                    </span>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={(event) => {
+                        handleSolutionClick(event, item);
+                        closeMobile();
+                      }}
+                      className="block rounded-lg px-4 py-2.5 text-base text-muted-ink hover:bg-white/5 hover:text-green-400"
+                    >
+                      {item.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

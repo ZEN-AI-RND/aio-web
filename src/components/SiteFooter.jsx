@@ -24,14 +24,16 @@ const QUICK_LINKS = [
 
 // Same list as the top menu's Solutions dropdown. A plain string has no detail
 // page yet, so it stays inert text; an entry with an `href` opens that
-// product's detail page, same as the top menu.
+// product's detail page, same as the top menu; a `disabled` entry is greyed
+// out and not clickable, also as in the top menu.
 const SOLUTIONS = [
   { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
   { label: "AIO Agent", href: "#aio-agent", opensPage: true },
   { label: "AIO Form", href: "#form-filler", opensPage: true },
   { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Insight", href: "#insight", opensPage: true },
-  { label: "AIO Forecast", href: "#forecast", opensPage: true },
+  // Now part of the AIO Insight page.
+  { label: "AIO Forecast", disabled: true },
   { label: "AIO Lab", href: "#lab", opensPage: true },
   "AIO Code",
 ];
@@ -123,6 +125,13 @@ export default function SiteFooter({ onNavigate, onOpenPage }) {
                   <li key={label} className="text-gray-400">
                     {typeof item === "string" ? (
                       label
+                    ) : item.disabled ? (
+                      <span
+                        aria-disabled="true"
+                        className="cursor-not-allowed opacity-50"
+                      >
+                        {label}
+                      </span>
                     ) : (
                       <a
                         href={item.href}
