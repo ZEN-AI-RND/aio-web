@@ -472,7 +472,7 @@ const AIArsenalDashboard = () => {
       // Detail-page hero clip; the poster sits beside it as <name>-poster.jpg.
       video: "AIBuddy_Thumbnail.mp4",
       // Full clip the hero's "Learn more" opens in a modal.
-      demoVideo: "aio_promo_rose_dark_v5.mp4",
+      demoVideo: "aio-ai-buddy-promo.mp4",
       // Hero headline, when the page is entered under a product family name
       // rather than the agent's own. Falls back to `name`.
       heroTitle: "AIO AI Buddy",
@@ -2814,8 +2814,8 @@ const AIArsenalDashboard = () => {
                 <div className="group relative w-[min(100%,calc(50svh*16/9))] overflow-hidden rounded-2xl border border-green-500 bg-[#0a0f1a]/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(80,192,64,0.35)]">
                   <AutoplayVideo
                     className="block w-full aspect-video object-cover bg-black"
-                    src={`${import.meta.env.BASE_URL}hero-loop.mp4`}
-                    poster={`${import.meta.env.BASE_URL}hero-poster.jpg`}
+                    src={`${import.meta.env.BASE_URL}AIOffice_Thumbnail.mp4`}
+                    poster={`${import.meta.env.BASE_URL}AIOffice_Thumbnail-poster.jpg`}
                     controls={false}
                   />
                   <button
@@ -3232,8 +3232,8 @@ const AIArsenalDashboard = () => {
 
       {demoOpen && (
         <VideoModal
-          src={`${import.meta.env.BASE_URL}hero-720.mp4`}
-          poster={`${import.meta.env.BASE_URL}hero-poster.jpg`}
+          src={`${import.meta.env.BASE_URL}aio_promo_rose_dark_v5.mp4`}
+          poster={`${import.meta.env.BASE_URL}AIOffice_Thumbnail-poster.jpg`}
           label="AI Office Suite demo"
           onClose={() => setDemoOpen(false)}
         />
