@@ -29,11 +29,12 @@ const QUICK_LINKS = [
 const SOLUTIONS = [
   { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
   { label: "AIO Agent", href: "#aio-agent", opensPage: true },
+  { label: "AIO Insight", href: "#insight", opensPage: true },
+  // Hidden: now part of the AIO Insight page. Uncomment to show it again,
+  // greyed out.
+  // { label: "AIO Forecast", disabled: true },
   { label: "AIO Form", href: "#form-filler", opensPage: true },
   { label: "AIO Verify", href: "#form-checker", opensPage: true },
-  { label: "AIO Insight", href: "#insight", opensPage: true },
-  // Now part of the AIO Insight page.
-  { label: "AIO Forecast", disabled: true },
   { label: "AIO Lab", href: "#lab", opensPage: true },
   "AIO Code",
 ];

@@ -1845,39 +1845,6 @@ const AIArsenalDashboard = () => {
   // then add a `video` field to an item once its media is ready.
   const productSections = [
     {
-      id: "documents",
-      title: "AI Application Processing.",
-      subtitle: "Streamline your application submissions process.",
-      items: [
-        {
-          id: "product1",
-          anchor: "form-filler", // top menu link target
-          name: "AIO Form",
-          video: "aio-form-filler-loop.mp4",
-          tagline: "Classify. Extract. Fill.",
-          description: [
-            "Simplify application submissions with AI that identifies the right form, extracts information from your documents, and fills it for you.",
-          ],
-          outro: "Less typing. Less hassle. Fewer mistakes with AI.",
-          // "Learn more" opens this `products` entry's detail page.
-          detailId: 13,
-        },
-        {
-          id: "product2",
-          anchor: "form-checker", // top menu link target
-          name: "AIO Verify",
-          video: "aio-verify-loop.mp4",
-          // "Learn more" opens this `products` entry's detail page.
-          detailId: 14,
-          tagline: "Verified. Match. Confirm.",
-          description: [
-            "Check application details against supporting documents and quickly identify missing or mismatched information.",
-          ],
-          outro: "Faster checks. Clearer results. Smoother processing.",
-        },
-      ],
-    },
-    {
       id: "forecast",
       title: "AIO Insight.",
       subtitle: "Turn local data into answers.",
@@ -1907,6 +1874,39 @@ const AIArsenalDashboard = () => {
             "Look ahead with AI-powered forecasting that helps understand trends, anticipate what comes next, and plan with greater clarity.",
           ],
           outro: "Gain foresight. Direction. Perspective with AI.",
+        },
+      ],
+    },
+    {
+      id: "documents",
+      title: "AI Application Processing.",
+      subtitle: "Streamline your application submissions process.",
+      items: [
+        {
+          id: "product1",
+          anchor: "form-filler", // top menu link target
+          name: "AIO Form",
+          video: "aio-form-filler-loop.mp4",
+          tagline: "Classify. Extract. Fill.",
+          description: [
+            "Simplify application submissions with AI that identifies the right form, extracts information from your documents, and fills it for you.",
+          ],
+          outro: "Less typing. Less hassle. Fewer mistakes with AI.",
+          // "Learn more" opens this `products` entry's detail page.
+          detailId: 13,
+        },
+        {
+          id: "product2",
+          anchor: "form-checker", // top menu link target
+          name: "AIO Verify",
+          video: "aio-verify-loop.mp4",
+          // "Learn more" opens this `products` entry's detail page.
+          detailId: 14,
+          tagline: "Verified. Match. Confirm.",
+          description: [
+            "Check application details against supporting documents and quickly identify missing or mismatched information.",
+          ],
+          outro: "Faster checks. Clearer results. Smoother processing.",
         },
       ],
     },

@@ -15,12 +15,12 @@ const SOLUTIONS = [
   // `disabled` keeps an entry in the list, greyed out and not clickable.
   { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
   { label: "AIO Agent", href: "#aio-agent", opensPage: true },
-  { label: "AIO Form", href: "#form-filler", opensPage: true },
-  { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Insight", href: "#insight", opensPage: true },
   // Hidden: now part of the AIO Insight page. Uncomment to show it again,
   // greyed out.
   // { label: "AIO Forecast", href: "#forecast", disabled: true },
+  { label: "AIO Form", href: "#form-filler", opensPage: true },
+  { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Lab", href: "#lab", opensPage: true },
   { label: "AIO Code", href: "#code" },
 ];
