@@ -470,9 +470,9 @@ const AIArsenalDashboard = () => {
       name: "AI Assist Agent",
       icon: Users,
       // Detail-page hero clip; the poster sits beside it as <name>-poster.jpg.
-      video: "zara-laptop.mp4",
+      video: "AIBuddy_Thumbnail.mp4",
       // Full clip the hero's "Learn more" opens in a modal.
-      demoVideo: "zara-how-to-install.mp4",
+      demoVideo: "aio_promo_rose_dark_v5.mp4",
       // Hero headline, when the page is entered under a product family name
       // rather than the agent's own. Falls back to `name`.
       heroTitle: "AIO AI Buddy",
@@ -1698,7 +1698,7 @@ const AIArsenalDashboard = () => {
       // brochure.
       id: 20,
       name: "AIO Insight",
-      video: "aio-insight-loop.mp4",
+      video: "AIO_Insight_Thumbnail.mp4",
       demoVideo: "aio-insight.mp4",
       ctaTagline: "Analyze. Predict. Decide.",
       howItWorksTitle: "How It Works",
@@ -1888,7 +1888,7 @@ const AIArsenalDashboard = () => {
           // "Learn more" opens the combined AIO Insight + Forecast page.
           detailId: 20,
           name: "Discover Insight",
-          video: "aio-insight-loop.mp4",
+          video: "AIO_Insight_Thumbnail.mp4",
           tagline: "Analyze. Visualize. Decide.",
           description: [
             "Turn your data into clear insights with AI that helps you understand trends, uncover patterns, and make informed decisions.",
@@ -1985,7 +1985,7 @@ const AIArsenalDashboard = () => {
       anchor: "aio-ai-buddy", // top menu link target
       // "Learn more" opens this `products` entry's detail page (AI Assist Agent)
       detailId: 4,
-      video: "zara-laptop.mp4",
+      video: "AIBuddy_Thumbnail.mp4",
       name: "AIO AI Buddy",
       systems: ["AI Policy Agent", "AI Legal Agent", "AI Document Agent"],
       cost: "RM900K",
