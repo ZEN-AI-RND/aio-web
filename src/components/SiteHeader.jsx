@@ -12,8 +12,8 @@ const SOLUTIONS = [
   // `opensPage` marks an entry that has a detail page of its own: the click
   // opens that page instead of scrolling to the matching landing section. The
   // host resolves the href to a page, so the ids stay in App.jsx.
-  { label: "ZARA", href: "#zara", opensPage: true },
-  { label: "ZARA x AIO Agent", href: "#zara-agent", opensPage: true },
+  { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
+  { label: "AIO Agent", href: "#aio-agent", opensPage: true },
   { label: "AIO Form", href: "#form-filler", opensPage: true },
   { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Insight", href: "#insight", opensPage: true },

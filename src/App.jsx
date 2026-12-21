@@ -49,15 +49,15 @@ const cardClass =
 // The logo-disc splash it replaced is kept in SplashScreen.backup.jsx.
 const SPLASH_ART = `${import.meta.env.BASE_URL}about-hero.webp`;
 
-// Vanity URL slugs for each detail page's `products` id, e.g. aioffice.com.my/zara.
-// 4 matches the "zara" top-menu anchor (see `combos` below); keep the two in
-// sync if it ever changes. 7 and 13 intentionally differ from their
-// "zara-agent" and "form-filler" top-menu anchors.
+// Vanity URL slugs for each detail page's `products` id, e.g.
+// aioffice.com.my/aio-ai-buddy. 4 and 7 match their "aio-ai-buddy" and
+// "aio-agent" top-menu anchors (see `combos` below); keep them in sync if
+// either changes. 13 intentionally differs from its "form-filler" anchor.
 const PRODUCT_SLUGS = {
   1: "ai-policy-agent",
   2: "ai-legal-agent",
   3: "ai-document-agent",
-  4: "zara",
+  4: "aio-ai-buddy",
   5: "ai-permit-agent",
   6: "ai-write-agent",
   7: "aio-agent",
@@ -77,12 +77,26 @@ const PRODUCT_SLUGS = {
 const SLUG_TO_PRODUCT_ID = Object.fromEntries(
   Object.entries(PRODUCT_SLUGS).map(([id, slug]) => [slug, Number(id)])
 );
+// Slugs a page has since been renamed from, so links shared before the
+// rename still land on it. The address bar is moved to the current slug.
+const LEGACY_SLUGS = {
+  zara: 4, // ZARA became AIO AI Buddy
+};
 
 // Reads the current URL path into a `currentPage` value ("home" or a
 // products id), for the initial page load and for browser back/forward.
 const pageFromLocation = () => {
   const slug = window.location.pathname.replace(/^\/+|\/+$/g, "");
   if (!slug) return "home";
+  const legacy = LEGACY_SLUGS[slug];
+  if (legacy) {
+    window.history.replaceState(
+      { page: legacy },
+      "",
+      `/${PRODUCT_SLUGS[legacy]}${window.location.search}${window.location.hash}`
+    );
+    return legacy;
+  }
   return SLUG_TO_PRODUCT_ID[slug] ?? "home";
 };
 
@@ -135,7 +149,7 @@ const AIArsenalDashboard = () => {
     setRevealed(false);
     setSplashRun((run) => run + 1);
 
-    // Reflect the page in the address bar, e.g. aioffice.com.my/zara.
+    // Reflect the page in the address bar, e.g. aioffice.com.my/aio-ai-buddy.
     const path = page === "home" ? "/" : `/${PRODUCT_SLUGS[page] || page}`;
     if (window.location.pathname !== path) {
       window.history.pushState({ page }, "", path);
@@ -457,8 +471,8 @@ const AIArsenalDashboard = () => {
       demoVideo: "zara-how-to-install.mp4",
       // Hero headline, when the page is entered under a product family name
       // rather than the agent's own. Falls back to `name`.
-      heroTitle: "ZARA",
-      // Overrides the closing "Ready to Deploy ZARA?" line below.
+      heroTitle: "AIO AI Buddy",
+      // Overrides the closing "Ready to Deploy AIO AI Buddy?" line below.
       ctaTagline: "Chat. Know. Done.",
       // Overrides the "How ZARA Works" default heading below. "Assistant" is
       // struck through in green, so this is JSX rather than a plain string:
@@ -642,18 +656,14 @@ const AIArsenalDashboard = () => {
       name: "AI Contract Agent",
       icon: FileSignature,
       // Same treatment as id 4: the detail page is entered from the
-      // "ZARA x AIO Agent" card, so it leads with that clip and headline.
+      // "AIO Agent" card, so it leads with that clip and headline.
       video: "zara-promo.mp4",
       // No dedicated demo clip for this page yet, so "Learn more" opens the
       // landing page's own full hero video (with sound) instead of the
-      // silent zara-promo loop — swap for a real ZARA x AIO Agent demo once
-      // one exists.
+      // silent zara-promo loop — swap for a real AIO Agent demo once one
+      // exists.
       demoVideo: "hero-720.mp4",
-      heroTitle: "ZARA x AIO Agent",
-      // Stacks the hero's brand heading onto its own line per word instead of
-      // letting the browser wrap "ZARA x AIO Agent" wherever it runs out of
-      // room; the logo then sits beside "ZARA" only, not the whole title.
-      heroTitleLines: ["ZARA", "x", "AIO Agent"],
+      heroTitle: "AIO Agent",
       howItWorksTitle: "How It Works",
       // This page's own headline stack, in place of the shared
       // "Work SMART with AI." / "Smart. Helpful. Yours." pair.
@@ -688,8 +698,8 @@ const AIArsenalDashboard = () => {
           <span className="block mb-1 sm:mb-2 text-xl sm:text-2xl lg:text-3xl font-bold text-white">
             Too many forms. Too many systems.
           </span>
-          Simple tasks can require multiple steps, forms, and systems. ZARA x
-          AIO Agent brings them together through conversation.
+          Simple tasks can require multiple steps, forms, and systems. AIO
+          Agent brings them together through conversation.
         </>
       ),
       // Overrides the "Problem Solved" heading; as on the AIO Verify page,
@@ -1571,12 +1581,12 @@ const AIArsenalDashboard = () => {
           subtitle: "Everything works together.",
           items: [
             {
-              title: "ZARA AI Buddy",
+              title: "AIO AI Buddy",
               tagline: "Chat. Know. Done.",
               body: "Get answers and company knowledge through a simple conversation.",
             },
             {
-              title: "ZARA x AIO Agent",
+              title: "AIO Agent",
               tagline: "Chat. Act. Done.",
               body: "Turn conversations into completed tasks.",
             },
@@ -1787,11 +1797,11 @@ const AIArsenalDashboard = () => {
   const combos = [
     {
       id: "combo1",
-      anchor: "zara", // top menu link target
+      anchor: "aio-ai-buddy", // top menu link target
       // "Learn more" opens this `products` entry's detail page (AI Assist Agent)
       detailId: 4,
       video: "zara-laptop.mp4",
-      name: "ZARA",
+      name: "AIO AI Buddy",
       systems: ["AI Policy Agent", "AI Legal Agent", "AI Document Agent"],
       cost: "RM900K",
       // Landing card copy: a tagline under the name, the paragraph, then a
@@ -1809,18 +1819,18 @@ const AIArsenalDashboard = () => {
     },
     {
       id: "combo2",
-      anchor: "zara-agent", // top menu link target
+      anchor: "aio-agent", // top menu link target
       // "Learn more" opens this `products` entry's detail page (AI Contract Agent)
       detailId: 7,
       video: "zara-promo.mp4",
-      name: "ZARA x AIO Agent",
+      name: "AIO Agent",
       systems: [
         "AI Contract Agent",
         "AI FraudGuard Agent",
         "AI Inspector Agent",
       ],
       cost: "RM900K",
-      // Same card layout as ZARA: tagline, paragraph, closing line. (The
+      // Same card layout as AIO AI Buddy: tagline, paragraph, closing line. (The
       // detail page sets `hideHeroIntro`, so none of this shows there.)
       tagline: "Chat. Act. Done.",
       effect: [
@@ -1882,7 +1892,7 @@ const AIArsenalDashboard = () => {
     },
   ];
 
-  // The top menu's ZARA entry (and any other product with its own detail
+  // The top menu's AIO AI Buddy entry (and any other product with its own detail
   // page) opens that page rather than scrolling to its landing section. The
   // href is the section anchor, so whichever combo or product owns that
   // anchor is what says which page to open.

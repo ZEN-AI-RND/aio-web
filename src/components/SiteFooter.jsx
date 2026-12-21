@@ -26,8 +26,8 @@ const QUICK_LINKS = [
 // page yet, so it stays inert text; an entry with an `href` opens that
 // product's detail page, same as the top menu.
 const SOLUTIONS = [
-  { label: "ZARA", href: "#zara", opensPage: true },
-  { label: "ZARA x AIO Agent", href: "#zara-agent", opensPage: true },
+  { label: "AIO AI Buddy", href: "#aio-ai-buddy", opensPage: true },
+  { label: "AIO Agent", href: "#aio-agent", opensPage: true },
   { label: "AIO Form", href: "#form-filler", opensPage: true },
   { label: "AIO Verify", href: "#form-checker", opensPage: true },
   { label: "AIO Insight", href: "#insight", opensPage: true },
