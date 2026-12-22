@@ -2723,7 +2723,7 @@ const AIArsenalDashboard = () => {
           {/* <ScrollToTopButton /> */}
 
           <div className="mt-16 sm:mt-20">
-            <SiteFooter onNavigate={goHome} onOpenPage={openSolutionPage} />
+            <SiteFooter onNavigate={goHome} onOpenPage={openSolutionPage} onRequestDemo={requestDemo} />
           </div>
         </div>
       </>
@@ -3241,7 +3241,7 @@ const AIArsenalDashboard = () => {
         {/* <ScrollToTopButton /> */}
 
         {/* Footer Section */}
-        <SiteFooter onNavigate={scrollToSection} onOpenPage={openSolutionPage} />
+        <SiteFooter onNavigate={scrollToSection} onOpenPage={openSolutionPage} onRequestDemo={requestDemo} />
       </div>
 
       {demoOpen && (

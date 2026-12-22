@@ -8,7 +8,9 @@ import AiChipIcon from "./AiChipIcon";
    The quick links point at landing-page sections, and `onNavigate` is what takes
    the reader there: on the landing page it scrolls to the section, and on a
    detail page, where those sections are not mounted, it returns home first and
-   scrolls afterwards. */
+   scrolls afterwards.
+
+   `onRequestDemo` opens the Request a Demo form, like the header's button. */
 
 // Same destinations as the top menu (SiteHeader.jsx), except Solutions, which
 // lands on the "Meet AI Office Suite." intro. The column they sit in is headed
@@ -45,7 +47,7 @@ const ARCHITECTURE = [
   { label: "On-premise deployment", icon: Server },
 ];
 
-export default function SiteFooter({ onNavigate, onOpenPage }) {
+export default function SiteFooter({ onNavigate, onOpenPage, onRequestDemo }) {
   const handleClick = (event, href) => {
     if (!onNavigate) return;
     event.preventDefault();
@@ -166,6 +168,7 @@ export default function SiteFooter({ onNavigate, onOpenPage }) {
             </ul>
             <button
               type="button"
+              onClick={onRequestDemo}
               className="mt-4 inline-flex items-center gap-2 rounded-md bg-green-500 px-5 py-2.5 text-sm font-medium text-black transition-colors duration-300 hover:bg-green-400"
             >
               Request Demo
