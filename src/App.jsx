@@ -5,6 +5,8 @@ import HeroArt from "./components/HeroArt";
 import VideoModal from "./components/VideoModal";
 import AioLogo from "./components/AioLogo";
 import SiteHeader from "./components/SiteHeader";
+import { openDemoRequest } from "./components/DemoRequestHost";
+import { solutionForPage } from "./config/demoRequest";
 import RotatingWord from "./components/RotatingWord";
 import SplashScreen, {
   SPLASH_FIRST_MS,
@@ -161,6 +163,10 @@ const AIArsenalDashboard = () => {
   }, []);
 
   const goHome = useCallback((href) => navigate("home", href), [navigate]);
+
+  // Every Request a Demo button opens the form (components/DemoRequestHost.jsx).
+  // DetailPage shadows this with one that preselects its own solution.
+  const requestDemo = useCallback(() => openDemoRequest(), []);
 
   // The landing page's own menu links: every one of them targets a section of
   // the page already on screen, so the scroll is done here instead of being
@@ -2109,6 +2115,9 @@ const AIArsenalDashboard = () => {
       : text;
 
   const DetailPage = ({ product }) => {
+    // Opened from AIO AI Buddy or AIO Insight, the form starts on that one.
+    const requestDemo = () => openDemoRequest(solutionForPage(product.id));
+
     // Suites on the landing page carry an intro paragraph; a standalone
     // product can set its own `heroDescription` instead; a product opened
     // from the systems grid has neither, and the paragraph is left out. A
@@ -2161,6 +2170,7 @@ const AIArsenalDashboard = () => {
         <SiteHeader
           onNavigate={goHome}
           onOpenPage={openSolutionPage}
+          onRequestDemo={requestDemo}
           theme={theme}
           onToggleTheme={toggleTheme}
         />
@@ -2356,6 +2366,7 @@ const AIArsenalDashboard = () => {
                 <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
                   <button
                     type="button"
+                    onClick={requestDemo}
                     className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-green-500 px-5 py-2.5 text-sm sm:text-base font-medium text-black transition-colors duration-300 hover:bg-green-400"
                   >
                     Request a Demo
@@ -2689,6 +2700,7 @@ const AIArsenalDashboard = () => {
                   <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
                     <button
                       type="button"
+                      onClick={requestDemo}
                       className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-green-500 px-5 py-2.5 text-sm sm:text-base font-medium text-black transition-colors duration-300 hover:bg-green-400"
                     >
                       Request a Demo
@@ -2767,6 +2779,7 @@ const AIArsenalDashboard = () => {
         <SiteHeader
           onNavigate={scrollToSection}
           onOpenPage={openSolutionPage}
+          onRequestDemo={requestDemo}
           theme={theme}
           onToggleTheme={toggleTheme}
         />
@@ -3207,6 +3220,7 @@ const AIArsenalDashboard = () => {
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
+              onClick={requestDemo}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-green-500 px-5 py-2.5 text-sm sm:text-base font-medium text-black transition-colors duration-300 hover:bg-green-400"
             >
               Request a Demo

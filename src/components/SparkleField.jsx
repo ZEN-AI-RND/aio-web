@@ -60,6 +60,7 @@ const SparkleField = ({ density = 1 }) => {
     let width = 0;
     let height = 0;
     let frame = 0;
+    const root = document.documentElement;
     let last = 0;
 
     // Spawn anywhere on screen for the first fill, at the bottom afterwards,
@@ -106,6 +107,13 @@ const SparkleField = ({ density = 1 }) => {
     };
 
     const draw = (time) => {
+      // Covered by the Request a Demo form: skip the drawing, and restart
+      // the clock when it closes so the particles do not jump.
+      if (root.hasAttribute("data-demo-form")) {
+        last = 0;
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       const dt = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
       const seconds = time / 1000;

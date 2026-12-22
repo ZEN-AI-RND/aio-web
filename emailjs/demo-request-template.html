@@ -1,0 +1,119 @@
+<!--
+  EmailJS template for the website's Request a Demo form.
+
+  This file is the source of truth for the template's Content. The template
+  itself lives in the EmailJS dashboard (Email Templates → template_ze0fnq6):
+  after changing this file, paste it into the template's code editor (the
+  "<>" / Edit HTML view) and save. It is not part of the website build.
+
+  Variables sent by the form (src/components/DemoRequestModal.jsx):
+    {{from_name}}  {{reply_to}}  {{solution}}  {{submitted_at}}  {{page_url}}
+    {{{message_html}}}  the message, HTML-escaped by the form with its line
+                        breaks as <br>; triple braces so the <br> survive.
+
+  Email clients (Outlook especially) ignore most modern CSS, so the layout is
+  tables with inline styles only.
+-->
+<div style="margin:0;padding:0;background-color:#f4f6f8;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f8;">
+    <tr>
+      <td align="center" style="padding:32px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;font-family:Inter,Segoe UI,Arial,sans-serif;">
+
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0a0f1a;padding:28px 32px;border-bottom:4px solid #22c55e;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="vertical-align:middle;padding-right:12px;">
+                    <img src="https://www.aioffice.com.my/aio-logo.png" width="44" height="44" alt="" style="display:block;border:0;width:44px;height:44px;">
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <div style="font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#22c55e;font-weight:bold;">AI Office</div>
+                    <div style="font-size:24px;line-height:30px;color:#ffffff;font-weight:bold;">AIO Demo Request</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Intro -->
+          <tr>
+            <td style="padding:28px 32px 8px;font-size:15px;line-height:22px;color:#334155;">
+              <strong style="color:#10151f;">{{from_name}}</strong> has requested a demo through the AIO website.
+            </td>
+          </tr>
+
+          <!-- Solution -->
+          <tr>
+            <td style="padding:16px 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ecfdf3;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <div style="font-size:12px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:#15803d;font-weight:bold;">Solution requested</div>
+                    <div style="font-size:26px;line-height:34px;color:#10151f;font-weight:bold;padding-top:4px;">{{solution}}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Details -->
+          <tr>
+            <td style="padding:20px 32px 4px;">
+              <div style="font-size:12px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;font-weight:bold;padding-bottom:8px;">Contact details</div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:22px;">
+                <tr>
+                  <td width="110" style="padding:10px 0;border-bottom:1px solid #eef2f6;color:#64748b;vertical-align:top;">Name</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #eef2f6;color:#10151f;font-weight:bold;">{{from_name}}</td>
+                </tr>
+                <tr>
+                  <td width="110" style="padding:10px 0;border-bottom:1px solid #eef2f6;color:#64748b;vertical-align:top;">Email</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #eef2f6;"><a href="mailto:{{reply_to}}" style="color:#16a34a;text-decoration:none;font-weight:bold;">{{reply_to}}</a></td>
+                </tr>
+                <tr>
+                  <td width="110" style="padding:10px 0;color:#64748b;vertical-align:top;">Submitted</td>
+                  <td style="padding:10px 0;color:#10151f;">{{submitted_at}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:20px 32px 8px;">
+              <div style="font-size:12px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;font-weight:bold;padding-bottom:8px;">Message</div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+                <tr>
+                  <td style="padding:16px 20px;font-size:15px;line-height:23px;color:#10151f;">{{{message_html}}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Reply button -->
+          <tr>
+            <td style="padding:24px 32px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="background-color:#22c55e;border-radius:8px;">
+                    <a href="mailto:{{reply_to}}?subject=Re%3A%20AIO%20Demo%20Request%20-%20{{solution}}" style="display:inline-block;padding:12px 24px;font-size:15px;line-height:20px;color:#0a0f1a;font-weight:bold;text-decoration:none;">Reply to {{from_name}} &rarr;</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 32px;font-size:12px;line-height:18px;color:#94a3b8;">
+              Sent from the Request a Demo form on <a href="{{page_url}}" style="color:#64748b;">{{page_url}}</a>.<br>
+              Replying to this email goes straight to {{from_name}}.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

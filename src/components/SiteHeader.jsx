@@ -30,8 +30,6 @@ const ABOUT = { label: "About", href: "#about", opensPage: true };
 // About2 hidden for now; its page is now the About page.
 // const ABOUT2 = { label: "About2", href: "#about2", opensPage: true };
 
-const DEMO_HREF = "#";
-
 const linkClass =
   "text-[1.0625rem] text-white transition-colors duration-200 hover:text-green-400";
 
@@ -64,15 +62,18 @@ function Logo({ onNavigate }) {
   );
 }
 
-function DemoButton({ className = "" }) {
+// Opens the Request a Demo form (components/DemoRequestModal.jsx), which the
+// page that renders this header owns.
+function DemoButton({ className = "", onClick }) {
   return (
-    <a
-      href={DEMO_HREF}
+    <button
+      type="button"
+      onClick={onClick}
       className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-green-500 px-5 py-2.5 text-base font-medium text-black transition-colors duration-300 hover:bg-green-400 ${className}`}
     >
       Request a Demo
       <ArrowUpRight className="h-5 w-5" />
-    </a>
+    </button>
   );
 }
 
@@ -82,8 +83,16 @@ function DemoButton({ className = "" }) {
    home first and scrolls once the landing tree is back.
 
    `onOpenPage` opens the detail page behind an `opensPage` entry, and is
-   passed on every page, since that entry never scrolls to a section. */
-export default function SiteHeader({ onNavigate, onOpenPage, theme, onToggleTheme }) {
+   passed on every page, since that entry never scrolls to a section.
+
+   `onRequestDemo` opens the Request a Demo form. */
+export default function SiteHeader({
+  onNavigate,
+  onOpenPage,
+  onRequestDemo,
+  theme,
+  onToggleTheme,
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -266,7 +275,7 @@ export default function SiteHeader({ onNavigate, onOpenPage, theme, onToggleThem
           >
             {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </button>
-          <DemoButton className="hidden lg:inline-flex" />
+          <DemoButton className="hidden lg:inline-flex" onClick={onRequestDemo} />
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -380,7 +389,13 @@ export default function SiteHeader({ onNavigate, onOpenPage, theme, onToggleThem
           </li>
           */}
         </ul>
-        <DemoButton className="mt-3 w-full" />
+        <DemoButton
+          className="mt-3 w-full"
+          onClick={() => {
+            closeMobile();
+            onRequestDemo?.();
+          }}
+        />
       </nav>
     </header>
   );

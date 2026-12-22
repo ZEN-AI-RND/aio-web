@@ -246,6 +246,110 @@
 }
 
 /* ------------------------------
+   Request a Demo form
+   (components/DemoRequestModal.jsx)
+--------------------------------*/
+.demo-field {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 0.7rem 1rem;
+  font-size: 1rem; /* 16px keeps iOS from zooming in on focus */
+  line-height: 1.5;
+  color: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.demo-field::placeholder,
+.demo-placeholder {
+  color: #6b7280;
+}
+.demo-field:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.demo-field:focus,
+.demo-field:focus-visible {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+}
+.demo-field-invalid,
+.demo-field-invalid:hover {
+  border-color: #f87171;
+}
+.demo-field-invalid:focus,
+.demo-field-invalid:focus-visible {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25);
+}
+.demo-error {
+  color: #f87171;
+}
+.demo-alert {
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background-color: rgba(248, 113, 113, 0.08);
+}
+.demo-option-active {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .demo-field {
+  border-color: rgba(16, 21, 31, 0.18);
+  background-color: #ffffff;
+  color: #10151f;
+}
+[data-theme="light"] .demo-field::placeholder,
+[data-theme="light"] .demo-placeholder {
+  color: #94a3b8;
+}
+[data-theme="light"] .demo-field:hover {
+  border-color: rgba(16, 21, 31, 0.32);
+}
+[data-theme="light"] .demo-field:focus,
+[data-theme="light"] .demo-field:focus-visible {
+  border-color: #16a34a;
+}
+[data-theme="light"] .demo-field-invalid,
+[data-theme="light"] .demo-field-invalid:focus {
+  border-color: #dc2626;
+}
+[data-theme="light"] .demo-error {
+  color: #dc2626;
+}
+[data-theme="light"] .demo-alert {
+  border-color: rgba(220, 38, 38, 0.3);
+  background-color: rgba(220, 38, 38, 0.06);
+}
+[data-theme="light"] .demo-option-active {
+  background-color: rgba(16, 21, 31, 0.06);
+}
+[data-theme="light"] .hold-cancel {
+  color: #dc2626;
+}
+
+/* The hold-to-cancel button must not start a scroll or a text selection
+   under the finger holding it. */
+.hold-cancel {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+
+/* The chat launcher sits above every dialog (z-index 90); hide it while the
+   form is open so it cannot cover the buttons on a phone. */
+html[data-demo-form] .zc-root {
+  display: none;
+}
+
+/* Background animations are hidden behind the form while it is open, so
+   they are paused rather than redrawn underneath it. */
+html[data-demo-form] .stars,
+html[data-demo-form] .nebula,
+html[data-demo-form] .logo-glow {
+  animation-play-state: paused;
+}
+
+/* ------------------------------
    Space background: twinkling
    starfield + nebula haze
 --------------------------------*/
