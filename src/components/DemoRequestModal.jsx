@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, X } from "lucide-react";
 import SolutionSelect from "./SolutionSelect";
 import HoldToCancelButton from "./HoldToCancelButton";
 import { DEMO_SOLUTIONS, EMAILJS, EMAILJS_SEND_URL } from "../config/demoRequest";
@@ -10,10 +10,10 @@ import { DEMO_SOLUTIONS, EMAILJS, EMAILJS_SEND_URL } from "../config/demoRequest
    every field at once on a submit attempt, which also moves focus to the
    first field that needs fixing.
 
-   Leaving is deliberate: there is no close button, and neither Escape nor a
-   click on the backdrop closes the form while it is being filled in. The
-   only way out is holding Cancel, so a half-written request is never lost
-   by accident. Once the request is sent, those ordinary ways out return.
+   Two ways out while filling it in: the X in the top-right corner, which
+   closes at once, and holding Cancel. Escape and a click on the backdrop
+   do nothing until the request is sent, so a stray key or click never
+   loses a half-written request.
 
    Submit sends the request straight from the page through EmailJS (see
    src/config/demoRequest.js); the visitor needs no email app. Who receives
@@ -265,7 +265,8 @@ export default function DemoRequestModal({ initialSolution = "", onClose }) {
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit}>
-              <h2 id={`${ids}-title`} className="text-2xl font-bold tracking-[-0.003em] sm:text-3xl">
+              {/* pr-10 keeps the title clear of the X. */}
+              <h2 id={`${ids}-title`} className="pr-10 text-2xl font-bold tracking-[-0.003em] sm:text-3xl">
                 Request a Demo
               </h2>
               <p id={`${ids}-intro`} className="mt-2 text-sm text-gray-400 sm:text-base">
@@ -423,6 +424,17 @@ export default function DemoRequestModal({ initialSolution = "", onClose }) {
               </div>
             </form>
           )}
+
+          {/* Last in the markup so Tab reaches it after the form, though it
+              sits in the corner. */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-gray-400 transition-colors duration-200 hover:bg-white/5 hover:text-white sm:right-4 sm:top-4"
+          >
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </div>
